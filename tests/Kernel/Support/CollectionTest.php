@@ -106,6 +106,18 @@ class CollectionTest extends TestCase
         $this->assertSame(['name' => 'Hello', 'age' => 25], $c->all());
     }
 
+    public function testPhp83SerializeHooks()
+    {
+        $c = new Collection(['name' => 'Hello', 'age' => 25]);
+
+        $this->assertSame(['name' => 'Hello', 'age' => 25], $c->__serialize());
+
+        $restored = new Collection();
+        $restored->__unserialize(['name' => 'Hello', 'age' => 25]);
+
+        $this->assertSame(['name' => 'Hello', 'age' => 25], $restored->all());
+    }
+
     public function testGetIterator()
     {
         $c = new Collection(['name' => 'Hello', 'age' => 25]);

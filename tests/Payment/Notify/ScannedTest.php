@@ -66,7 +66,7 @@ class ScannedTest extends TestCase
             $fail('something-went-wrong...');
         });
 
-        $this->assertArraySubset([
+        $this->assertArraySubsetCompat([
             'return_code' => 'FAIL',
             'return_msg' => 'something-went-wrong...',
             'result_code' => 'FAIL',
@@ -86,7 +86,7 @@ class ScannedTest extends TestCase
             $alert('sold out!');
         });
 
-        $this->assertArraySubset([
+        $this->assertArraySubsetCompat([
             'return_code' => 'SUCCESS',
             'return_msg' => null,
             'result_code' => 'FAIL',

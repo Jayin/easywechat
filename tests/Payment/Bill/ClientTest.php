@@ -43,7 +43,7 @@ class ClientTest extends TestCase
         $client->expects()->requestRaw('pay/downloadbill', $params)->andReturn($response);
 
         $result = $client->get('20171010');
-        $this->assertArraySubset([
+        $this->assertArraySubsetCompat([
             'return_code' => 'FAIL',
             'return_msg' => 'invalid bill_date',
             'error_code' => 20001,

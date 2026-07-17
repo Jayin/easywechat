@@ -86,7 +86,7 @@ class ApplicationTest extends TestCase
         $this->assertInstanceOf(\EasyWeChat\OpenPlatform\Authorizer\Server\Guard::class, $officialAccount['server']);
         $this->assertInstanceOf(\EasyWeChat\OpenPlatform\Authorizer\OfficialAccount\Account\Client::class, $officialAccount['account']);
 
-        $this->assertArraySubset([
+        $this->assertArraySubsetCompat([
             'debug' => true,
             'response_type' => 'collection',
             'log' => [

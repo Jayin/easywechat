@@ -101,7 +101,7 @@ class JssdkClientTest extends TestCase
         $ext = json_decode($attached['cardExt'], true);
 
         $this->assertArrayHasKey('timestamp', $ext);
-        $this->assertArraySubset([
+        $this->assertArraySubsetCompat([
             'code' => 'mock-code',
             'openid' => 'mock-openid',
             'outer_id' => 'mock-outer_id',

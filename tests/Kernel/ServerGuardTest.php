@@ -330,8 +330,8 @@ class ServerGuardTest extends TestCase
         $this->assertArrayHasKey('Articles', $response);
         $this->assertSame('2', $response['ArticleCount']);
         $this->assertCount(2, $response['Articles']['item']);
-        $this->assertArraySubset($item1->toXmlArray(), $response['Articles']['item'][0]);
-        $this->assertArraySubset($item2->toXmlArray(), $response['Articles']['item'][1]);
+        $this->assertArraySubsetCompat($item1->toXmlArray(), $response['Articles']['item'][0]);
+        $this->assertArraySubsetCompat($item2->toXmlArray(), $response['Articles']['item'][1]);
         $this->assertSame('overtrue', $response['ToUserName']);
         $this->assertSame('easywechat', $response['FromUserName']);
 

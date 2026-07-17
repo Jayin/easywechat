@@ -20,6 +20,22 @@ jobs:
     steps:
     - uses: actions/checkout@master
     - name: Install Dependencies
-      run: composer update --prefer-dist --no-interaction --no-suggest --prefer-${{ matrix.perfer }}
+      run: composer update --prefer-dist --no-interaction --no-suggest --prefer-${{ matrix.perfer }} --with "phpunit/phpunit:^7.5"
     - name: Run PHPUnit
       run: ./vendor/bin/phpunit
+
+  php83-compatibility:
+    name: PHP-8.3-compatibility
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        coverage: none
+    - name: Install Runtime Dependencies
+      run: composer update --prefer-dist --no-interaction --no-dev
+    - name: Build Optimized Autoloader
+      run: composer dump-autoload --optimize --no-dev
+    - name: Run PHP 8.3 Compatibility Check
+      run: php -d error_reporting=-1 -d display_errors=1 build/php83-compatibility.php

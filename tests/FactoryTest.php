@@ -31,8 +31,8 @@ class FactoryTest extends TestCase
         $expected = [
             'app_id' => 'corpid@123',
         ];
-        $this->assertArraySubset($expected, $officialAccount['config']->all());
-        $this->assertArraySubset($expected, $officialAccountFromMake['config']->all());
+        $this->assertArraySubsetCompat($expected, $officialAccount['config']->all());
+        $this->assertArraySubsetCompat($expected, $officialAccountFromMake['config']->all());
 
         $this->assertInstanceOf(
             \EasyWeChat\OfficialAccount\Application::class,

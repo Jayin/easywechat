@@ -19,7 +19,7 @@ class ClientTest extends TestCase
     {
         //单元测试未完成
         //检测返回结果
-        $this->assertArraySubset([
+        $this->assertArraySubsetCompat([
                                      'return_code' => 'FAIL',
                                      'return_msg' => 'invalid bill_date',
                                      'error_code' => 20001,

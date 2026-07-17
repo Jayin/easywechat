@@ -21,6 +21,39 @@ use PHPUnit\Framework\TestCase as BaseTestCase;
 class TestCase extends BaseTestCase
 {
     /**
+     * Assert that an array contains the expected subset
+     *
+     * @param array  $subset
+     * @param array  $array
+     * @param string $message
+     */
+    public function assertArraySubsetCompat(array $subset, array $array, $message = '')
+    {
+        foreach ($subset as $key => $value) {
+            $this->assertArrayHasKey($key, $array, $message);
+
+            if (is_array($value)) {
+                $this->assertIsArray($array[$key], $message);
+                $this->assertArraySubsetCompat($value, $array[$key], $message);
+            } else {
+                $this->assertEquals($value, $array[$key], $message);
+            }
+        }
+    }
+
+    /**
+     * Assert that a value has the expected internal type
+     *
+     * @param string $type
+     * @param mixed  $actual
+     * @param string $message
+     */
+    public function assertInternalTypeCompat($type, $actual, $message = '')
+    {
+        $this->assertSame($type, gettype($actual), $message);
+    }
+
+    /**
      * Create API Client mock object.
      *
      * @param string       $name
@@ -49,7 +82,7 @@ class TestCase extends BaseTestCase
     /**
      * Tear down the test case.
      */
-    public function tearDown()
+    public function tearDown(): void
     {
         $this->finish();
         parent::tearDown();

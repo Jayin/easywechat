@@ -62,7 +62,7 @@ class ApplicationTest extends TestCase
         $this->assertInstanceOf(\EasyWeChat\Work\MiniProgram\Application::class, $miniProgram);
         $this->assertInstanceOf(\EasyWeChat\Work\Auth\AccessToken::class, $miniProgram['access_token']);
         $this->assertInstanceOf(\EasyWeChat\Work\MiniProgram\Auth\Client::class, $miniProgram['auth']);
-        $this->assertArraySubset([
+        $this->assertArraySubsetCompat([
             'response_type' => 'array',
             'log' => [
                 'default' => 'single',

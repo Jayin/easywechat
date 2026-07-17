@@ -26,11 +26,17 @@ class HasHttpRequestsTest extends TestCase
             'curl' => [
                 CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
             ],
-        ], HasHttpRequests::getDefaultOptions());
+        ], DummnyClassForHasHttpRequestTest::getDefaultOptions());
 
-        HasHttpRequests::setDefaultOptions(['foo' => 'bar']);
+        DummnyClassForHasHttpRequestTest::setDefaultOptions(['foo' => 'bar']);
 
-        $this->assertSame(['foo' => 'bar'], HasHttpRequests::getDefaultOptions());
+        $this->assertSame(['foo' => 'bar'], DummnyClassForHasHttpRequestTest::getDefaultOptions());
+
+        DummnyClassForHasHttpRequestTest::setDefaultOptions([
+            'curl' => [
+                CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+            ],
+        ]);
     }
 
     public function testHttpClient()
@@ -106,7 +112,7 @@ class HasHttpRequestsTest extends TestCase
 
         $handlerStack = $cls->getHandlerStack();
         $this->assertInstanceOf(HandlerStack::class, $handlerStack);
-        $this->assertContains('Name: \'fn1\', Function: callable', (string) $handlerStack);
+        $this->assertStringContainsString('Name: \'fn1\', Function: callable', (string) $handlerStack);
 
         $handlerStack2 = \Mockery::mock(HandlerStack::class);
         $cls->setHandlerStack($handlerStack2);
