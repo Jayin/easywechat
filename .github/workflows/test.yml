@@ -42,7 +42,7 @@ jobs:
         php-version: ${{ matrix.php_version }}
         coverage: none
     - name: Install Dependencies
-      run: composer update "phpunit/phpunit:^9.6" --prefer-dist --no-interaction --no-plugins
+      run: composer update --prefer-dist --no-interaction --no-plugins
     - name: Run PHPUnit
       run: php -d error_reporting=-1 -d display_errors=1 ./vendor/bin/phpunit
 
