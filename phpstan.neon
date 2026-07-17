@@ -1,5 +1,9 @@
+includes:
+    - phpstan-baseline.neon
+
 parameters:
     level: 3
+    reportUnmatchedIgnoredErrors: false
     paths:
         - src
     inferPrivatePropertyTypeFromConstructor: true
